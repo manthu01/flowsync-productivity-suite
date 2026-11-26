@@ -4,7 +4,7 @@ A collaborative task manager with live-synced shared tasks, recurring tasks, ana
 
 **Live demo:** https://flowsync-productivity-suite.vercel.app
 
-<!-- TODO: add a screenshot or GIF, e.g. docs/screenshot.png -->
+![FlowSync landing page](docs/screenshot.jpg)
 
 The API runs on Render's free tier and sleeps when idle, so the first request after a quiet period can take 30 to 60 seconds.
 
