@@ -76,7 +76,11 @@ const AdminUsersTable = () => {
   const [page, setPage] = useState(1);
   const [users, setUsers] = useState([]);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState(null);
+
+  // Loading until the request for the current query has settled.
+  const queryKey = `${page}:${debouncedSearch}`;
+  const loading = loadedKey !== queryKey;
   const [editingId, setEditingId] = useState(null);
 
   useEffect(() => {
@@ -89,7 +93,6 @@ const AdminUsersTable = () => {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
 
     getAdminUsers({ search: debouncedSearch, page, pageSize: PAGE_SIZE })
       .then((data) => {
@@ -101,13 +104,13 @@ const AdminUsersTable = () => {
         if (!cancelled) toast.error("Couldn't load users");
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setLoadedKey(queryKey);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [debouncedSearch, page]);
+  }, [debouncedSearch, page, queryKey]);
 
   return (
     <motion.div

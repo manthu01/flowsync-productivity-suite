@@ -17,7 +17,11 @@ const AdminInboxList = () => {
   const [page, setPage] = useState(1);
   const [messages, setMessages] = useState([]);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState(null);
+
+  // Loading until the request for the current query has settled.
+  const queryKey = `${page}:${debouncedSearch}`;
+  const loading = loadedKey !== queryKey;
 
   useEffect(() => {
     const handle = setTimeout(() => {
@@ -29,7 +33,6 @@ const AdminInboxList = () => {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
 
     getAdminContactMessages({ search: debouncedSearch, page, pageSize: PAGE_SIZE })
       .then((data) => {
@@ -41,13 +44,13 @@ const AdminInboxList = () => {
         if (!cancelled) toast.error("Couldn't load messages");
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setLoadedKey(queryKey);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [debouncedSearch, page]);
+  }, [debouncedSearch, page, queryKey]);
 
   return (
     <motion.div

@@ -5,7 +5,7 @@
   try {
     var stored = localStorage.getItem("flowsync_theme");
     document.documentElement.setAttribute("data-theme", stored === "light" ? "light" : "dark");
-  } catch (e) {
+  } catch {
     document.documentElement.setAttribute("data-theme", "dark");
   }
 })();

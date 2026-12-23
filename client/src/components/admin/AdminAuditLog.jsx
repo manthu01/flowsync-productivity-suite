@@ -18,11 +18,14 @@ const AdminAuditLog = () => {
   const [page, setPage] = useState(1);
   const [entries, setEntries] = useState([]);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState(null);
+
+  // Loading until the request for the current query has settled.
+  const queryKey = String(page);
+  const loading = loadedKey !== queryKey;
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
 
     getAdminAuditLog({ page, pageSize: PAGE_SIZE })
       .then((data) => {
@@ -34,13 +37,13 @@ const AdminAuditLog = () => {
         if (!cancelled) toast.error("Couldn't load the audit log");
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setLoadedKey(queryKey);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [page]);
+  }, [page, queryKey]);
 
   return (
     <motion.div
