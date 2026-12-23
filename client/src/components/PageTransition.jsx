@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { motion } from "framer-motion";
 
 const PageTransition = ({ children }) => (
@@ -8,7 +9,7 @@ const PageTransition = ({ children }) => (
     transition={{ duration: 0.3, ease: "easeInOut" }}
     className="page-transition-wrapper"
   >
-    {children}
+    <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>{children}</Suspense>
   </motion.div>
 );
 
