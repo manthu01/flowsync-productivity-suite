@@ -1,5 +1,7 @@
 # FlowSync
 
+[![CI](https://github.com/manthu01/flowsync-productivity-suite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/manthu01/flowsync-productivity-suite/actions/workflows/ci.yml)
+
 A collaborative task manager with live-synced shared tasks, recurring tasks, analytics, and an admin panel with an audit log.
 
 **Live demo:** https://flowsync-productivity-suite.vercel.app
@@ -92,7 +94,7 @@ There are 56 Jest + Supertest tests in `server/tests/`. They call the Express ap
 - **Tasks:** auth required, create/read/update/delete, recurring-task spawning, ID parameter validation, subtasks, and sharing permissions (only the owner can share or delete)
 - **Admin:** `is_admin` required on every route, setting a password (with an audit log entry), and the audit log endpoint
 
-There is no CI pipeline yet. The tests run locally.
+GitHub Actions runs the server tests, plus the client lint and production build, on every push to `main` and every pull request (`.github/workflows/ci.yml`).
 
 ---
 
